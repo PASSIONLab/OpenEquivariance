@@ -1,5 +1,3 @@
-#define USE_CUDA
-
 #include <array>
 #include <cstdint>
 #include <vector>
@@ -17,11 +15,14 @@
 #include <torch/headeronly/util/HeaderOnlyArrayRef.h>
 #include <torch/headeronly/util/shim_utils.h>
 #include <torch/csrc/inductor/aoti_torch/c/shim.h>
-#ifdef SYCL_BACKEND
-    // Declared in shim_xpu.h behind USE_XPU; declared here so the SYCL build
-    // does not have to define that macro as well as SYCL_BACKEND.
-    extern "C" AOTITorchError aoti_torch_get_current_sycl_queue(void** ret_queue);
-#endif
+
+// Stream declarations have different guards in CPU and ROCm headers.
+extern "C" {
+AOTI_TORCH_EXPORT AOTITorchError aoti_torch_get_current_cuda_stream(
+    int32_t device_index, void** ret_stream);
+AOTI_TORCH_EXPORT AOTITorchError aoti_torch_get_current_sycl_queue(
+    void** ret_queue);
+}
 
 #define TCHECK STD_TORCH_CHECK
 #define BOX(x) TORCH_BOX(x)
