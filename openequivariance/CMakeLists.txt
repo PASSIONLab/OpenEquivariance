@@ -119,6 +119,8 @@ function(add_torch_extension target_name backend_define link_libraries)
     target_compile_definitions(${aoti_target_name} PRIVATE
         ${backend_define}=1
         _GLIBCXX_USE_CXX11_ABI=1
+        # Require only the PyTorch 2.10 stable ABI.
+        TORCH_TARGET_VERSION=0x020a000000000000
     )
 
     target_include_directories(${aoti_target_name} PRIVATE
