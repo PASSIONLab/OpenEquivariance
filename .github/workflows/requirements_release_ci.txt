@@ -1,2 +1,2 @@
-tomlkit==0.15.2
-cibuildwheel==4.3.5
+tomlkit==0.15.3
+cibuildwheel==4.4.0

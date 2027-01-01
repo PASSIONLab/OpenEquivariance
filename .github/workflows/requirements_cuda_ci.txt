@@ -1,7 +1,7 @@
 --extra-index-url https://download.pytorch.org/whl/cu129
-numpy==2.2.5
-torch==2.13.0+cu129
-pytest==9.0.3
-ninja==1.11.1.4
+numpy==2.5.5
+torch==2.16.0
+pytest==9.2.0
+ninja==1.13.2
 nanobind==3.1.0
-scikit-build-core==0.11.6
+scikit-build-core==1.2.1
